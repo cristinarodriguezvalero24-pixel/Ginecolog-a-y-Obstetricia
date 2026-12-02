@@ -1,0 +1,326 @@
+{
+  "bloques": [
+    {
+      "nombre": "Embarazo normal",
+      "temas": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "nombre": "Parto y puerperio",
+      "temas": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "nombre": "Patología médica en la gestación",
+      "temas": [
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "nombre": "Patología propia de la gestación",
+      "temas": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "temas": [
+    {
+      "n": 1,
+      "titulo": "Instauración del embarazo: gametogénesis, fecundación e implantación",
+      "bloque": "Embarazo normal",
+      "archivo_fuente": "TEMA 1: Instauración del embarazo. gametogénesis.pdf",
+      "drive_id": "1ieTMCQSVmwvFh0LDhf-GNuI6G1IpXR5Q",
+      "preguntas": 22,
+      "test": 14,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 2,
+      "titulo": "Placenta y fisiología. Endocrinología de la gestación",
+      "bloque": "Embarazo normal",
+      "archivo_fuente": "TEMA 2. Placenta y fisiología BUENO.pdf",
+      "drive_id": "1Y8pq9gBfERoeP8R3yxT3YTleo1rxy5v9",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 3,
+      "titulo": "Ecografía ginecológica y obstétrica. Gestación precoz",
+      "bloque": "Embarazo normal",
+      "archivo_fuente": "TEMA 3: Ecografía obstétrica y ginecológica.pdf",
+      "drive_id": "1xERPdAlY0hycoSDGigMqaJSNF0XH1AFT",
+      "preguntas": 22,
+      "test": 14,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 4,
+      "titulo": "Modificaciones maternas en el embarazo",
+      "bloque": "Embarazo normal",
+      "archivo_fuente": "TEMA 4: Modificaciones maternas en el embarazo.pdf",
+      "drive_id": "1WPxeTH7wpomcPSihVUn_9zKIH2PPPSXd",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 5,
+      "titulo": "Consulta prenatal. Fármacos, drogas y radiaciones",
+      "bloque": "Embarazo normal",
+      "archivo_fuente": "TEMA 5: Consulta prenatal.pdf",
+      "drive_id": "1pbAFVUhsBB8Pr569wi7GuBhTXl9x7kmb",
+      "preguntas": 30,
+      "test": 22,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 6,
+      "titulo": "Fisiología fetal",
+      "bloque": "Embarazo normal",
+      "archivo_fuente": "TEMA 6: Fisiología fetal.pdf",
+      "drive_id": "1VvSz2_q0nQY9L09GjtgL-4I3nDUwbVX8",
+      "preguntas": 22,
+      "test": 14,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 7,
+      "titulo": "Parto vaginal eutócico: estática fetal, fases y partograma",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 7: Parto vaginal eutócico.pdf",
+      "drive_id": "1V0S2hFlmR6eVpK1SbUWHnZWLbpO9A9yH",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 8,
+      "titulo": "Mecanismos del parto: inicio, dinámica, expulsivo y alumbramiento",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 8: Mecanismos del parto.pdf",
+      "drive_id": "1lYjv9iQ3oARueqn03X-9MJlbf_q-a0VM",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 9,
+      "titulo": "Parto podálico y versión cefálica externa",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 9: Parto podálico y VCE.pdf",
+      "drive_id": "1CXsYLvhI7QmDEYULRPtPOQVuQCV0wYXn",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 10,
+      "titulo": "Estudio del bienestar fetal. Pérdida del bienestar fetal",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 10: Estudio del bienestar fetal.pdf",
+      "drive_id": "1_27ZDs2hfPFASJZAppmeAJtOFZofDeYh",
+      "preguntas": 23,
+      "test": 16,
+      "respuesta_corta": 4,
+      "desarrollo": 3
+    },
+    {
+      "n": 11,
+      "titulo": "Distocias dinámicas y mecánicas",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 11: Distocias mecánicas y dinámicas.pdf",
+      "drive_id": "1HDXbnMfeHOVkatyXEUjZiCKkbIhuE2vj",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 12,
+      "titulo": "Distocias por anomalías de la presentación y situación. Distocia de hombros",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 12: Distocias por presentación.pdf",
+      "drive_id": "1ZNLe5fhKfkH_ehBAPtUGujkVjwjoveJy",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 13,
+      "titulo": "Embarazo prolongado, inducción del parto y cesárea",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA13: Embarazo prolongado. Inducción del parto. Cesárea.pdf",
+      "drive_id": "1XFNoTmOMnAsVDFbbPhib_kJBhpiz55HZ",
+      "preguntas": 25,
+      "test": 17,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 14,
+      "titulo": "Operatoria obstétrica y accidentes obstétricos",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 14: Operatoria obstétrica.pdf",
+      "drive_id": "1JzE7FV_vzmAuOMU-cV_DPe4XnaPqaxN8",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 15,
+      "titulo": "Puerperio y lactancia",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 15: Puerperio y lactancia.pdf",
+      "drive_id": "1v50oa8vy6Q_37zSd78YyWoprCsdbedNP",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 16,
+      "titulo": "Hemorragia posparto",
+      "bloque": "Parto y puerperio",
+      "archivo_fuente": "TEMA 16: HPP.pdf",
+      "drive_id": "1jrIGVMkeDPSfDIoX9EChaX0Anmg7rVz3",
+      "preguntas": 24,
+      "test": 16,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 17,
+      "titulo": "Enfermedades cardiovasculares y respiratorias en el embarazo",
+      "bloque": "Patología médica en la gestación",
+      "archivo_fuente": "TEMA 17: Enf respiratorias y cardiovasculares en el embarazo.pdf",
+      "drive_id": "1ZMHDr2KIkNh9WJ7wdWYV6dCo4TmV_-C9",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 18,
+      "titulo": "Enfermedades digestivas y urinarias en la gestación",
+      "bloque": "Patología médica en la gestación",
+      "archivo_fuente": "TEMA 18: Enfermedades digestivas y urinarias en la gestación.pdf",
+      "drive_id": "12U_omqmHfkhE6trVDop4W1DQ-T-LQ1UW",
+      "preguntas": 24,
+      "test": 17,
+      "respuesta_corta": 4,
+      "desarrollo": 3
+    },
+    {
+      "n": 19,
+      "titulo": "Patología endocrina: diabetes, obesidad y tiroides",
+      "bloque": "Patología médica en la gestación",
+      "archivo_fuente": "TEMA 19: Patología endocrina en el embarazo.pdf",
+      "drive_id": "16LUF3APFzv8u0PnxeR7yCE4CMb-I1eEd",
+      "preguntas": 24,
+      "test": 16,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 20,
+      "titulo": "Patología infecciosa durante la gestación",
+      "bloque": "Patología médica en la gestación",
+      "archivo_fuente": "TEMA 20: Patología infecciosa durante la gestación.pdf",
+      "drive_id": "1gLlf9VVwCbgg0e2E1g-bPf5WbVUWoOzD",
+      "preguntas": 25,
+      "test": 18,
+      "respuesta_corta": 4,
+      "desarrollo": 3
+    },
+    {
+      "n": 21,
+      "titulo": "Gestaciones abortivas y embarazo ectópico",
+      "bloque": "Patología propia de la gestación",
+      "archivo_fuente": "TEMA 21: Gestaciones abortivas y embarazo ectópico.pdf",
+      "drive_id": "1sIdvHZE9FxCVTm-TgAX6FU1nQ8Qw9V8N",
+      "preguntas": 24,
+      "test": 16,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 22,
+      "titulo": "Enfermedad trofoblástica gestacional",
+      "bloque": "Patología propia de la gestación",
+      "archivo_fuente": "TEMA 22: Enf trofoblástica gestacional.pdf",
+      "drive_id": "1rAwnX9JxMRjfItggP_RCb_rslnKkvM8Q",
+      "preguntas": 23,
+      "test": 15,
+      "respuesta_corta": 5,
+      "desarrollo": 3
+    },
+    {
+      "n": 23,
+      "titulo": "Anomalías congénitas, diagnóstico prenatal, enfermedad hemolítica e hidrops",
+      "bloque": "Patología propia de la gestación",
+      "archivo_fuente": "TEMA 23: Anomalías congénitas, diagnóstico prenatal, enfermedad hemolítica perinatal e hidrops.pdf",
+      "drive_id": "1lFnorKnw-NP71Y99i0ObXqX_TS3Ubtso",
+      "preguntas": 24,
+      "test": 17,
+      "respuesta_corta": 4,
+      "desarrollo": 3
+    },
+    {
+      "n": 24,
+      "titulo": "Embarazo y parto pretérmino. RPM. Corioamnionitis",
+      "bloque": "Patología propia de la gestación",
+      "archivo_fuente": "TEMA 24: Embarazo y parto pretérmino. RPM. Corioamnionitis.pdf",
+      "drive_id": "1wBCJ0LP5RW2RASiLij98IdKsJkqs5obj",
+      "preguntas": 24,
+      "test": 17,
+      "respuesta_corta": 4,
+      "desarrollo": 3
+    },
+    {
+      "n": 25,
+      "titulo": "Estados hipertensivos del embarazo. Preeclampsia, eclampsia y HELLP",
+      "bloque": "Patología propia de la gestación",
+      "archivo_fuente": "TEMA 25: Estados hipertensivos del embarazo. Preeclampsia.pdf",
+      "drive_id": "1sawLWYq4kxU_q0f90wyUjt3wTA0ujHdM",
+      "preguntas": 24,
+      "test": 17,
+      "respuesta_corta": 4,
+      "desarrollo": 3
+    }
+  ]
+}

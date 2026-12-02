@@ -1,0 +1,16 @@
+{
+  "exportado": "2026-12-02",
+  "origen": "Base de datos del artifact en Claude (documento data/users/<id>/estado)",
+  "nota": "En el momento de la exportación no había ningún progreso guardado en tu cuenta. El campo 'estado' tiene la estructura vacía que usa la aplicación.",
+  "clave_localStorage": "oyg-autoeval-v1",
+  "estado": {
+    "v": 1,
+    "temas": {},
+    "fallos": {},
+    "resp": 0,
+    "resume": null,
+    "ts": 0,
+    "sims": [],
+    "simCfg": null
+  }
+}
