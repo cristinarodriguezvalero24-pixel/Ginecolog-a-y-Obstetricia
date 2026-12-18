@@ -4,7 +4,7 @@ Contexto para trabajar en este repositorio con Claude Code. Responde en español
 
 ## Qué es
 
-Una aplicación estática de autoevaluación de Obstetricia y Ginecología (GINE·TEST), exportada desde un artifact de Claude y adaptada para funcionar sola en GitHub Pages, sin depender de Claude. Tiene 25 temas y 630 preguntas (40 de ellas enviadas por los profesores). No tiene compilación ni dependencias: `index.html` contiene todo el HTML, el CSS y el JS, y carga `preguntas.json` con `fetch`.
+Una aplicación estática de autoevaluación de Obstetricia y Ginecología (GINE·TEST), exportada desde un artifact de Claude y adaptada para funcionar sola en GitHub Pages, sin depender de Claude. Tiene 25 temas y 636 preguntas (46 de ellas enviadas por los profesores). No tiene compilación ni dependencias: `index.html` contiene todo el HTML, el CSS y el JS, y carga `preguntas.json` con `fetch`.
 
 - Servir en local: `python3 -m http.server 8000`.
 - Despliegue previsto: GitHub Pages desde la raíz.
@@ -13,7 +13,7 @@ Una aplicación estática de autoevaluación de Obstetricia y Ginecología (GINE
 
 - **No inventar ni reescribir preguntas** sin que el usuario lo pida. El banco sale exclusivamente de sus apuntes (PDF en Google Drive; los IDs están en `datos/temario.json`).
 - La fuente de verdad es `preguntas.json`. `datos/preguntas.csv` y `datos/temario.json` son derivados de consulta. Si cambias `preguntas.json`, regenera los derivados o avisa de que quedan desfasados.
-- Las preguntas con `prof: true` son de los profesores: se transcriben tal cual, con su respuesta oficial, `e` vacía y `r: "Preguntas de los profesores"`; la app las marca con 🎓. Las de verdadero o falso llevan `vf: true` y `o: ["Verdadero","Falso"]`.
+- Las preguntas con `prof: true` son de los profesores: se transcriben tal cual, con su respuesta oficial, `e` con su explicación si la dieron (si no, vacía) y `r: "Preguntas de los profesores"`; la app las marca con 🎓. Las de verdadero o falso llevan `vf: true` y `o: ["Verdadero","Falso"]`. Antes de añadir más, descarta las repetidas comparando con las que ya tienen `prof: true`.
 - Los IDs de pregunta (`t{tema}-{n}`) están guardados en el progreso del usuario (`fallos`, `resume`). No los renumeres.
 
 ## Arquitectura de `index.html`

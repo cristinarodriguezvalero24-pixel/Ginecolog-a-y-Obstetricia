@@ -3,10 +3,10 @@
 **Web:** https://cristinarodriguezvalero24-pixel.github.io/Ginecolog-a-y-Obstetricia/
 
 
-Aplicación web de autoevaluación con **25 temas** y **630 preguntas**: 590 elaboradas a partir de los apuntes «APUNTES 1ª y 2ª VUELTA» y 40 enviadas por los profesores (marcadas con 🎓). Procede de la aplicación publicada como artifact en Claude (versión `1796216508-dafa`, 2 de diciembre de 2026). Las 590 preguntas originales de `preguntas.json` no se han modificado; `index.html` se ha adaptado para funcionar como web independiente (ver «Cambios respecto a la versión de Claude»).
+Aplicación web de autoevaluación con **25 temas** y **636 preguntas**: 590 elaboradas a partir de los apuntes «APUNTES 1ª y 2ª VUELTA» y 46 enviadas por los profesores (marcadas con 🎓). Procede de la aplicación publicada como artifact en Claude (versión `1796216508-dafa`, 2 de diciembre de 2026). Las 590 preguntas originales de `preguntas.json` no se han modificado; `index.html` se ha adaptado para funcionar como web independiente (ver «Cambios respecto a la versión de Claude»).
 
 - 396 preguntas de test (4 opciones, una correcta)
-- 40 preguntas de los profesores: 38 de test y 2 de verdadero o falso (temas 3, 8, 14, 16, 21 y 22)
+- 46 preguntas de los profesores: 44 de test y 2 de verdadero o falso (temas 3, 8, 14, 16, 21 y 22). Proceden de `TEST_GINE.pdf` (40) y del cuestionario del seminario de parto (6 nuevas; las otras 14 ya estaban). Las del cuestionario incluyen la explicación de los profesores.
 - 119 de respuesta corta (máximo 20 palabras)
 - 75 de desarrollo (máximo 350 palabras)
 
@@ -38,7 +38,7 @@ El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll. No hace fal
 index.html                      Aplicación completa (HTML + CSS + JS en un solo archivo)
 preguntas.json                  Banco de preguntas que carga la aplicación
 datos/temario.json              Bloques y temas, con su PDF de origen y nº de preguntas por tipo
-datos/preguntas.csv             Las 630 preguntas en una tabla (columna «origen»: apuntes o profesores) (para revisar o editar en Excel)
+datos/preguntas.csv             Las 636 preguntas en una tabla (columna «origen»: apuntes o profesores) (para revisar o editar en Excel)
 progreso/progreso-exportado.json  Progreso exportado desde Claude (ver más abajo)
 progreso/importar.html          Página auxiliar para exportar o importar el progreso del navegador
 tests/                          Pruebas automáticas (ver más abajo)
@@ -99,7 +99,7 @@ GINE-TEST-Tema-2.zip            Paquete original de la página del Tema 2
         { "id": "t1-20", "t": "sa", "q": "…", "a": "…", "k": [["hcg","gonadotropina"],["trofoblasto"]], "e": "…", "r": "…" },
         // Desarrollo: m = respuesta modelo, p = puntos clave para la autocorrección
         { "id": "t1-25", "t": "es", "q": "…", "m": "…", "p": ["…","…"], "r": "…" },
-        // Pregunta de los profesores: prof = true (se muestra con 🎓), e vacía, r = "Preguntas de los profesores".
+        // Pregunta de los profesores: prof = true (se muestra con 🎓), e = su explicación si la dieron (si no, vacía), r = "Preguntas de los profesores".
         // Si es de verdadero o falso: vf = true y o = ["Verdadero","Falso"] (no se barajan).
         // Los casos clínicos llevan cada apartado en una línea (\n); el encabezado hasta el primer punto sale en negrita.
         { "id": "t21-40", "t": "mc", "q": "[Verdadero o falso] …", "o": ["Verdadero","Falso"], "a": 1, "e": "", "r": "Preguntas de los profesores", "prof": true, "vf": true }
@@ -165,4 +165,4 @@ Para usar un Chrome ya instalado en lugar del de Playwright, define `CHROME_PATH
 
 ## Contenido
 
-Las preguntas se basan exclusivamente en los 25 PDF de la carpeta de Google Drive «APUNTES 1ª y 2ª VUELTA», salvo las 40 marcadas con 🎓, transcritas tal cual de las preguntas que enviaron los profesores (con su respuesta oficial y sin explicación). La mayor parte del material es de Obstetricia. Donde los apuntes se contradecían, se usó la versión más coherente; por ejemplo, para los porcentajes de presentación de nalgas se tomaron los del tema 9.
+Las preguntas se basan exclusivamente en los 25 PDF de la carpeta de Google Drive «APUNTES 1ª y 2ª VUELTA», salvo las 46 marcadas con 🎓, transcritas tal cual de las preguntas que enviaron los profesores (con su respuesta oficial y, cuando la dieron, su explicación). La mayor parte del material es de Obstetricia. Donde los apuntes se contradecían, se usó la versión más coherente; por ejemplo, para los porcentajes de presentación de nalgas se tomaron los del tema 9.
