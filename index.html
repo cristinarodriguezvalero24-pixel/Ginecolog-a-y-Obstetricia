@@ -84,7 +84,12 @@ button{cursor:pointer}
 .prog{height:5px;background:var(--soft)}
 .prog i{display:block;height:100%;background:var(--navy);transition:width .3s}
 .tag{display:inline-block;font:700 13px/1 Manrope,sans-serif;padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
-.qtext{font-size:clamp(19px,2.4vw,22px);line-height:1.45;margin:14px 0 18px;font-weight:700}
+.qtext{font-size:clamp(19px,2.4vw,22px);line-height:1.45;margin:14px 0 18px;font-weight:700;white-space:pre-line}
+.pl{white-space:pre-line}
+.qtext.caso{font-size:clamp(16px,1.9vw,18px);font-weight:400;white-space:normal}
+.qtext.caso p{margin:0 0 6px}
+.qtext.caso p:last-child{margin:12px 0 0;font-size:clamp(18px,2.2vw,20px)}
+.tag.prof{background:#fdf0d5;color:#7a4b00;margin-left:6px}
 .choices{display:grid;gap:10px}
 .choice{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--sheet);font-size:17px}
 .choice .k{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--soft);font:800 15px Manrope,sans-serif}
@@ -175,6 +180,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+%/g,'%').replace(/\s+/g,' ').trim();
 const words=s=>(String(s).trim().match(/\S+/g)||[]).length;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* orden de opciones: las de verdadero/falso no se barajan */
+const ordOf=(q,sh)=>{const b=q.o.map((_,i)=>i);return sh&&!q.vf?shuffle(b):b};
+/* marca de las preguntas enviadas por los profesores */
+const PROF='🎓 Pregunta de los profesores';const profTag=q=>q.prof?`<span class="tag prof" title="${PROF}">${PROF}</span>`:'';const profMk=q=>q.prof?'🎓 ':'';
+/* casos clínicos (enunciado en varias líneas): encabezado de cada línea y pregunta final en negrita */
+const qHTML=q=>{if(!q.q.includes('\n'))return esc(q.q);const L=q.q.split('\n');return L.map((l,i)=>{if(i===L.length-1)return `<p><b>${esc(l)}</b></p>`;const m=l.match(/^([^.]{2,50}\.)\s(.*)$/);return m?`<p><b>${esc(m[1])}</b> ${esc(m[2])}</p>`:`<p>${esc(l)}</p>`}).join('')};
 const pct=x=>Math.round(x*100);
 const TYPE={mc:'Test',sa:'Respuesta corta',es:'Desarrollo'};
 const LIM={sa:20,es:350};
@@ -257,18 +268,18 @@ function home(){
     h+=`<h2 class="blockh">${esc(g)}</h2><div class="grid">`;
     for(const t of ts){
       const st=S.temas[t.n];const c=cnt(t);const f=fallosTema(t).length;
-      h+=`<button class="card" data-tema="${t.n}" aria-label="Tema ${t.n}: ${esc(t.titulo)}"><span class="num">${t.n}</span><h3>${esc(t.titulo)}</h3><span class="meta">${t.preguntas.length} preguntas · ${c.mc} test · ${c.sa} cortas · ${c.es} desarrollo</span><span class="meta">${st?`Mejor ${st.mejor} % · ${st.intentos} ${st.intentos===1?'intento':'intentos'}${f?` · ${f} por repasar`:''}`:'Sin empezar'}</span><span class="rule" style="grid-column:1/-1"><i style="width:${st?st.mejor:0}%"></i></span></button>`;
+      h+=`<button class="card" data-tema="${t.n}" aria-label="Tema ${t.n}: ${esc(t.titulo)}"><span class="num">${t.n}</span><h3>${esc(t.titulo)}</h3><span class="meta">${t.preguntas.length} preguntas · ${c.mc} test · ${c.sa} cortas · ${c.es} desarrollo${c.prof?` · 🎓 ${c.prof} de profesores`:''}</span><span class="meta">${st?`Mejor ${st.mejor} % · ${st.intentos} ${st.intentos===1?'intento':'intentos'}${f?` · ${f} por repasar`:''}`:'Sin empezar'}</span><span class="rule" style="grid-column:1/-1"><i style="width:${st?st.mejor:0}%"></i></span></button>`;
     }
     h+=`</div>`;
   }
   h+=`<div class="io"><div><h2>Tu progreso</h2><p class="small">Se guarda automáticamente en este navegador. Para pasarlo a otro navegador o dispositivo, descárgalo aquí e impórtalo allí.</p></div><span class="opts"><button class="btn" data-act="export">Exportar progreso</button><label class="btn" for="ioFile">Importar progreso</label><input type="file" id="ioFile" accept="application/json,.json" hidden></span><p class="small" id="ioMsg" role="status"></p></div>`;
-  h+=`<p class="small mute" style="margin:34px 0 40px">Las preguntas se basan exclusivamente en los 25 PDF de la carpeta «APUNTES 1ª y 2ª VUELTA». Las de desarrollo se corrigen comparando tu respuesta con una respuesta modelo y sus puntos clave.</p></div>`;
+  h+=`<p class="small mute" style="margin:34px 0 40px">Las preguntas se basan exclusivamente en los 25 PDF de la carpeta «APUNTES 1ª y 2ª VUELTA», salvo las marcadas con 🎓, que son preguntas enviadas por los profesores. Las de desarrollo se corrigen comparando tu respuesta con una respuesta modelo y sus puntos clave.</p></div>`;
   view().innerHTML=h;
   $('#ioFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)importProgress(f);e.target.value=''});
   const b=$('#busca');b.addEventListener('input',e=>{busca=e.target.value;const pos=e.target.selectionStart;home();const nb=$('#busca');nb.focus();nb.setSelectionRange(pos,pos)});
 }
 const BYTEMA={};
-function cnt(t){const c={mc:0,sa:0,es:0};t.preguntas.forEach(q=>c[q.t]++);return c}
+function cnt(t){const c={mc:0,sa:0,es:0,prof:0};t.preguntas.forEach(q=>{c[q.t]++;if(q.prof)c.prof++});return c}
 function fallosTema(t){return t.preguntas.filter(q=>S.fallos[q.id])}
 
 function setup(n){
@@ -276,7 +287,7 @@ function setup(n){
   quiz=null;stats();
   const st=S.temas[n];const c=cnt(t);const f=fallosTema(t).length;
   let h=`<div class="sheet"><button class="btn link back" data-act="home">← Todos los temas</button>
-  <div class="setup-head"><span class="bignum">${t.n}</span><div><h2>${esc(t.titulo)}</h2><p class="small mute">Fuente: ${esc(t.archivo)}</p></div></div>
+  <div class="setup-head"><span class="bignum">${t.n}</span><div><h2>${esc(t.titulo)}</h2><p class="small mute">Fuente: ${esc(t.archivo)}</p>${c.prof?`<p class="small" style="margin-top:6px">Incluye ${c.prof} ${c.prof===1?'pregunta enviada':'preguntas enviadas'} por los profesores, marcadas con 🎓.</p>`:''}</div></div>
   <div class="panel"><h3>Tipos de pregunta</h3><div class="opts">
    <label class="tog"><input type="checkbox" id="o-mc" checked> Test (${c.mc})</label>
    <label class="tog"><input type="checkbox" id="o-sa" checked> Respuesta corta (${c.sa})</label>
@@ -302,7 +313,7 @@ function startQuiz(n,opts){
   if(opts.shuf)pool=shuffle(pool);
   if(opts.max&&pool.length>opts.max)pool=pool.slice(0,opts.max);
   quiz={tema:n,ids:pool.map(q=>q.id),i:0,ans:{},shopt:opts.shopt,orders:{}};
-  pool.forEach(q=>{if(q.t==='mc')quiz.orders[q.id]=opts.shopt?shuffle([0,1,2,3]):[0,1,2,3]});
+  pool.forEach(q=>{if(q.t==='mc')quiz.orders[q.id]=ordOf(q,opts.shopt)});
   saveResume();renderQ();
 }
 function alertBox(msg){const d=document.createElement('p');d.className='fb bad';d.textContent=msg;view().prepend(d);setTimeout(()=>d.remove(),3500)}
@@ -333,17 +344,17 @@ function renderQ(){
   else{const done=Object.keys(quiz.ans).length;const pts=Object.values(quiz.ans).reduce((s,x)=>s+(x.p||0),0);info=`Puntos: ${(Math.round(pts*10)/10).toString().replace('.',',')} / ${done}`}
   const timer=quiz.deadline?`<span class="timer" id="timer" aria-label="Tiempo restante">${fmt(quiz.deadline-Date.now())}</span>`:'';
   let h=`<div class="qtop"><div class="in"><span><b>${temaLbl}</b> · Pregunta ${quiz.i+1} de ${N}</span><span class="small mute">${info}</span>${timer}<button class="btn" data-act="exit">Salir y guardar</button></div><div class="prog"><i style="width:${(ex?answeredCount():quiz.i)/N*100}%"></i></div></div>
-  <div class="sheet"><span class="tag">${TYPE[q.t]}${typeof quiz.tema!=='number'?' · Tema '+temaOf(q):''}</span>
-  <p class="qtext" id="qtext">${esc(q.q)}</p>`;
+  <div class="sheet"><span class="tag">${q.vf?'Verdadero o falso':TYPE[q.t]}${typeof quiz.tema!=='number'?' · Tema '+temaOf(q):''}</span>${profTag(q)}
+  <div class="qtext${q.q.includes('\n')?' caso':''}" id="qtext" data-id="${q.id}">${qHTML(q)}</div>`;
   if(q.t==='mc'){
-    const ord=quiz.orders[q.id]||[0,1,2,3];
+    const ord=quiz.orders[q.id]||ordOf(q,false);
     h+=`<div class="choices" role="group" aria-labelledby="qtext">`;
     ord.forEach((oi,k)=>{
       let cls='';if(a){if(oi===q.a)cls='right';else if(oi===a.c)cls='wrong';else cls='dim'}else if(ex&&d===oi)cls='sel';
       h+=`<button class="choice ${cls}" data-opt="${oi}" ${a?'disabled':''} ${ex?`aria-pressed="${d===oi}"`:''}><span class="k">${'ABCD'[k]}</span><span>${esc(q.o[oi])}</span></button>`;
     });
     h+=`</div>`;
-    if(!a)h+=`<p class="kbd" style="margin-top:10px">Atajos: teclas 1–4 o A–D.${ex?' Puedes cambiar la respuesta hasta entregar.':''}</p>`;
+    if(!a)h+=`<p class="kbd" style="margin-top:10px">Atajos: teclas ${q.vf?'1–2 o A–B':'1–4 o A–D'}.${ex?' Puedes cambiar la respuesta hasta entregar.':''}</p>`;
   }else{
     const lim=LIM[q.t];const val=a?a.txt:ex?(d||''):'';
     if(q.t==='sa')h+=`<input class="short" id="resp" maxlength="220" placeholder="Máximo ${lim} palabras" ${a?'disabled':''} value="${esc(val)}" aria-label="Tu respuesta">`;
@@ -373,10 +384,10 @@ function renderQ(){
 }
 function goQ(i){if(i<0||i>=quiz.ids.length)return;quiz.i=i;saveResume();renderQ()}
 function fbHTML(q,a){
-  const src=`<p class="src">Fuente en tus apuntes: ${esc(q.r)}</p>`;
+  const src=q.prof?`<p class="src">${PROF}.</p>`:`<p class="src">Fuente en tus apuntes: ${esc(q.r)}</p>`;
   if(q.t==='mc'){
     const ok=a.p===1;
-    return `<div class="fb ${ok?'ok':'bad'}" role="status"><p class="v">${ok?'Correcto.':'Incorrecto.'}</p>${ok?'':`<p><b>Respuesta correcta:</b> ${esc(q.o[q.a])}</p>`}<p>${esc(q.e)}</p>${src}</div>`;
+    return `<div class="fb ${ok?'ok':'bad'}" role="status"><p class="v">${ok?'Correcto.':'Incorrecto.'}</p>${ok?'':`<p><b>Respuesta correcta:</b> ${esc(q.o[q.a])}</p>`}${q.e?`<p>${esc(q.e)}</p>`:''}${src}</div>`;
   }
   if(q.t==='sa'){
     const ok=a.p===1;
@@ -433,7 +444,7 @@ function results(){
   if(fallidas.length){
     h+=`<div class="review"><h3 style="margin-bottom:10px">Preguntas para repasar</h3>${fallidas.map(q=>{const a=quiz.ans[q.id]||{};
       const tu=q.t==='mc'?(a.c!=null?q.o[a.c]:'—'):(a.txt||'—');const ok=q.t==='mc'?q.o[q.a]:q.t==='sa'?q.a:q.m;
-      return `<details><summary>${esc(q.q)}</summary><p class="ans"><b>Tu respuesta:</b> ${esc(tu)}</p><p class="ans"><b>${q.t==='es'?'Respuesta modelo':'Respuesta correcta'}:</b> ${esc(ok)}</p>${q.e?`<p class="ans">${esc(q.e)}</p>`:''}<p class="ans mute">Fuente: ${esc(q.r)}</p></details>`}).join('')}</div>`;
+      return `<details><summary>${profMk(q)}<span class="pl">${esc(q.q)}</span></summary><p class="ans"><b>Tu respuesta:</b> ${esc(tu)}</p><p class="ans"><b>${q.t==='es'?'Respuesta modelo':'Respuesta correcta'}:</b> ${esc(ok)}</p>${q.e?`<p class="ans">${esc(q.e)}</p>`:''}<p class="ans mute">Fuente: ${esc(q.r)}</p></details>`}).join('')}</div>`;
   }else h+=`<p style="margin-top:24px">Has acertado todas las preguntas de este test.</p>`;
   h+=`</div>`;
   quiz.last={tema:quiz.tema,fallos:fallidas.map(q=>q.id),shopt:quiz.shopt};
@@ -486,7 +497,7 @@ function startSim(c){
   ['mc','sa','es'].forEach(t=>{ids=ids.concat(shuffle(a[t]).slice(0,c[t]).map(q=>q.id))});
   if(!ids.length){alertBox('No hay preguntas con esa selección.');return}
   quiz={tema:'sim',ids,i:0,ans:{},shopt:true,orders:{},exam:c.modo!=='inmediata',draft:{},deadline:c.min?Date.now()+c.min*60000:0,cfg:c};
-  ids.forEach(id=>{if(BYID[id].t==='mc')quiz.orders[id]=shuffle([0,1,2,3])});
+  ids.forEach(id=>{if(BYID[id].t==='mc')quiz.orders[id]=ordOf(BYID[id],true)});
   saveResume();renderQ();
 }
 function trySubmit(){
@@ -545,9 +556,9 @@ function renderSim(open){
   qs.forEach((q,k)=>{
     const a=A(q.id);const m=mark(q,a);
     const isOpen=openSet?openSet.has(q.id):(q.t==='es'&&!a.skip);
-    h+=`<details data-q="${q.id}" ${isOpen?'open':''}><summary>${k+1}. <span class="mk ${m.cls}">${m.txt}</span> · <span class="small mute">${TYPE[q.t]} · Tema ${temaOf(q)}</span><br>${esc(q.q)}</summary>`;
+    h+=`<details data-q="${q.id}" ${isOpen?'open':''}><summary>${k+1}. <span class="mk ${m.cls}">${m.txt}</span> · <span class="small mute">${TYPE[q.t]} · Tema ${temaOf(q)}${q.prof?' · '+PROF:''}</span><br><span class="pl">${esc(q.q)}</span></summary>`;
     if(q.t==='mc'){
-      h+=`<p class="ans"><b>Tu respuesta:</b> ${a.c!=null?esc(q.o[a.c]):'—'}</p><p class="ans"><b>Respuesta correcta:</b> ${esc(q.o[q.a])}</p><p class="ans">${esc(q.e)}</p>`;
+      h+=`<p class="ans"><b>Tu respuesta:</b> ${a.c!=null?esc(q.o[a.c]):'—'}</p><p class="ans"><b>Respuesta correcta:</b> ${esc(q.o[q.a])}</p>${q.e?`<p class="ans">${esc(q.e)}</p>`:''}`;
     }else if(q.t==='sa'){
       h+=`<p class="ans"><b>Tu respuesta:</b> ${esc(a.txt||'—')}</p><p class="ans"><b>Respuesta esperada:</b> ${esc(q.a)}</p><p class="ans">${esc(q.e)}</p>${a.skip?'':`<div class="opts" style="margin-top:8px"><button class="btn" data-act="sovr" data-id="${q.id}" data-v="1" ${a.p===1?'disabled':''}>Contarla como correcta</button><button class="btn" data-act="sovr" data-id="${q.id}" data-v="0" ${a.p===1?'':'disabled'}>Contarla como incorrecta</button></div>`}`;
     }else{
@@ -609,12 +620,12 @@ document.addEventListener('click',e=>{
   else if(act==='discard'){S.resume=null;persist();home()}
   else if(act==='again'&&quiz.tema==='sim')startSim(quiz.cfg);
   else if(act==='again'){const L=quiz.last;if(L.tema==='fallos')startQuiz('fallos',{shuf:true,shopt:true});else{const t=BYTEMA[L.tema];startQuiz(L.tema,{tipos:[...new Set(quiz.ids.map(id=>BYID[id].t))],shuf:true,shopt:true,max:quiz.ids.length<t.preguntas.length?quiz.ids.length:0})}}
-  else if(act==='again-fallos'){const ids=quiz.last.fallos;const t=quiz.last.tema==='sim'?'fallos':quiz.last.tema;quiz={tema:t,ids:shuffle(ids),i:0,ans:{},shopt:true,orders:{}};ids.forEach(id=>{if(BYID[id].t==='mc')quiz.orders[id]=shuffle([0,1,2,3])});saveResume();renderQ()}
+  else if(act==='again-fallos'){const ids=quiz.last.fallos;const t=quiz.last.tema==='sim'?'fallos':quiz.last.tema;quiz={tema:t,ids:shuffle(ids),i:0,ans:{},shopt:true,orders:{}};ids.forEach(id=>{if(BYID[id].t==='mc')quiz.orders[id]=ordOf(BYID[id],true)});saveResume();renderQ()}
 });
 document.addEventListener('keydown',e=>{
   if(!quiz||quiz.last||e.target.matches('input,textarea'))return;
   const q=BYID[quiz.ids[quiz.i]];
-  if(q.t==='mc'&&(quiz.exam||!quiz.ans[q.id])){const k='1234abcd'.indexOf(e.key.toLowerCase());if(k>=0){const ord=quiz.orders[q.id]||[0,1,2,3];pick(ord[k%4])}}
+  if(q.t==='mc'&&(quiz.exam||!quiz.ans[q.id])){const k='1234abcd'.indexOf(e.key.toLowerCase());if(k>=0){const ord=quiz.orders[q.id]||ordOf(q,false);if(ord[k%4]!=null)pick(ord[k%4])}}
   else if(!quiz.exam&&e.key==='Enter'&&quiz.ans[q.id]&&$('#nextBtn')&&document.activeElement===document.body){next()}
 });
 

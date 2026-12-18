@@ -9,7 +9,9 @@ const d = JSON.parse(fs.readFileSync(new URL('preguntas.json', root), 'utf8'));
 let n = 0, errores = 0;
 for (const t of d.temas) for (const q of t.preguntas) {
   n++;
-  if (q.t === 'mc' && (q.o.length !== 4 || !(q.a >= 0 && q.a < 4))) { errores++; console.log('Test mal formado', q.id); }
+  if (q.t === 'mc' && (q.o.length !== (q.vf ? 2 : 4) || !(q.a >= 0 && q.a < q.o.length))) { errores++; console.log('Test mal formado', q.id); }
+  if (q.vf && (q.o[0] !== 'Verdadero' || q.o[1] !== 'Falso')) { errores++; console.log('Verdadero/falso mal formado', q.id); }
+  if (q.prof && q.r !== 'Preguntas de los profesores') { errores++; console.log('Pregunta de profesores sin origen', q.id); }
   if (q.t === 'sa') {
     if (!g.gradeShort(q.a, q.k)) { errores++; console.log('Respuesta modelo no aceptada', q.id); }
     if (g.gradeShort('no lo se', q.k)) { errores++; console.log('Acepta una respuesta vacía', q.id); }

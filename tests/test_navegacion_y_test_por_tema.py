@@ -28,14 +28,14 @@ try:
 
         # 2) full topic 25 run: answer every question correctly
         pg.click(".card[data-tema='25']"); pg.wait_for_selector("[data-act=start]")
-        t = next(t for t in data["temas"] if t["n"] == 25); byq = {q["q"]: q for q in t["preguntas"]}
+        t = next(t for t in data["temas"] if t["n"] == 25); byid = {q["id"]: q for q in t["preguntas"]}
         pg.click("[data-act=start]")
         n = len(t["preguntas"])
         for i in range(n):
-            qt = pg.inner_text("#qtext"); q = byq[qt]
+            q = byid[pg.get_attribute("#qtext", "data-id")]
             if q["t"] == "mc":
                 pg.click(f".choice[data-opt='{q['a']}']")
-                assert "Correcto" in pg.inner_text(".fb .v"), qt
+                assert "Correcto" in pg.inner_text(".fb .v"), q["id"]
                 assert pg.locator(".choice.right").count() == 1
             elif q["t"] == "sa":
                 pg.fill("#resp", q["a"]); pg.click("#checkBtn")
@@ -55,9 +55,9 @@ try:
         # 3) repeat shuffled, answer all wrong / skip
         pg.click("[data-act=again]")
         for i in range(n):
-            qt = pg.inner_text("#qtext"); q = byq[qt]
+            q = byid[pg.get_attribute("#qtext", "data-id")]
             if q["t"] == "mc":
-                pg.click(f".choice[data-opt='{(q['a']+1)%4}']")
+                pg.click(f".choice[data-opt='{(q['a']+1)%len(q['o'])}']")
                 assert "Incorrecto" in pg.inner_text(".fb .v")
             elif q["t"] == "sa":
                 pg.fill("#resp", "no lo recuerdo bien"); pg.click("#checkBtn")

@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 srv = subprocess.Popen([sys.executable,"-m","http.server","8766"],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 time.sleep(1)
 data=json.load(open(os.path.join(ROOT,"preguntas.json")))
-byq={q["q"]:q for t in data["temas"] for q in t["preguntas"]}
+byid={q["id"]:q for t in data["temas"] for q in t["preguntas"]}
 errs=[]
 try:
   with sync_playwright() as p:
@@ -23,11 +23,11 @@ try:
     print("timer:",pg.inner_text("#timer"), "| tag:",pg.inner_text(".tag"))
     N=11; exp=0
     for i in range(N):
-      q=byq[pg.inner_text("#qtext")]
+      q=byid[pg.get_attribute("#qtext","data-id")]
       assert q["id"].split('-')[0][1:] in ['21','22','23','24','25'], q["id"]
       if i==N-1: break   # leave last unanswered
       if q["t"]=="mc":
-        pick=q["a"] if i%2==0 else (q["a"]+1)%4
+        pick=q["a"] if i%2==0 else (q["a"]+1)%len(q["o"])
         pg.click(f".choice[data-opt='{pick}']"); assert pg.locator(".fb .v").count()==0  # no feedback in exam
         exp+= 1 if i%2==0 else 0
       elif q["t"]=="sa": pg.fill("#resp",q["a"]); exp+=1
@@ -60,7 +60,7 @@ try:
     pg.click("[data-act=sim]"); pg.wait_for_selector("#simAvail"); pg.check("[name=sm][value='inmediata']"); pg.check("[name=st][value='0']")
     pg.fill("#sn-mc","3"); pg.fill("#sn-sa","0"); pg.fill("#sn-es","0"); pg.click("#simGo")
     for i in range(3):
-      q=byq[pg.inner_text("#qtext")]; pg.click(f".choice[data-opt='{q['a']}']"); assert "Correcto" in pg.inner_text(".fb .v"); pg.click("#nextBtn")
+      q=byid[pg.get_attribute("#qtext","data-id")]; pg.click(f".choice[data-opt='{q['a']}']"); assert "Correcto" in pg.inner_text(".fb .v"); pg.click("#nextBtn")
     print("immediate score:",pg.inner_text("#simP"))
     pg.click("[data-act=sim]"); pg.wait_for_selector(".hist"); print("history:",pg.inner_text(".hist").replace("\n"," | "))
     # timeout auto-submit
