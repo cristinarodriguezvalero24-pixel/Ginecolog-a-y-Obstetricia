@@ -90,6 +90,8 @@ button{cursor:pointer}
 .qtext.caso p{margin:0 0 6px}
 .qtext.caso p:last-child{margin:12px 0 0;font-size:clamp(18px,2.2vw,20px)}
 .tag.prof{background:#fdf0d5;color:#7a4b00;margin-left:6px}
+.tag.sem{background:#e3f1ec;color:#145a43;margin-left:6px}
+.src.deduc{color:#8a4b00;margin-top:4px}
 .choices{display:grid;gap:10px}
 .choice{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--sheet);font-size:17px}
 .choice .k{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--soft);font:800 15px Manrope,sans-serif}
@@ -183,7 +185,10 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 /* orden de opciones: las de verdadero/falso no se barajan */
 const ordOf=(q,sh)=>{const b=q.o.map((_,i)=>i);return sh&&!q.vf?shuffle(b):b};
 /* marca de las preguntas enviadas por los profesores */
-const PROF='🎓 Pregunta de los profesores';const profTag=q=>q.prof?`<span class="tag prof" title="${PROF}">${PROF}</span>`:'';const profMk=q=>q.prof?'🎓 ':'';
+const PROF='🎓 Pregunta de los profesores';const profTag=q=>q.prof?`<span class="tag prof" title="${PROF}">${PROF}</span>`:'';const profMk=q=>(q.prof?'🎓 ':'')+(q.sem?'🩺 ':'');
+/* preguntas del seminario de parto y respuestas propuestas por Claude (sin clave de los profesores) */
+const SEMI='🩺 Seminario de parto';const semTag=q=>q.sem?`<span class="tag sem" title="${SEMI}">${SEMI}</span>`:'';
+const profSrc=q=>`<p class="src">${PROF}${q.ap&&q.ap!=='Seminario de parto'?' · Apartado de tus apuntes: '+esc(q.ap):''}${q.sem?' · '+SEMI:''}.</p>${q.deduc?`<p class="src deduc">⚠️ ${esc(q.deduc)}</p>`:''}`;
 /* casos clínicos (enunciado en varias líneas): encabezado de cada línea y pregunta final en negrita */
 const qHTML=q=>{if(!q.q.includes('\n'))return esc(q.q);const L=q.q.split('\n');return L.map((l,i)=>{if(i===L.length-1)return `<p><b>${esc(l)}</b></p>`;const m=l.match(/^([^.]{2,50}\.)\s(.*)$/);return m?`<p><b>${esc(m[1])}</b> ${esc(m[2])}</p>`:`<p>${esc(l)}</p>`}).join('')};
 const pct=x=>Math.round(x*100);
@@ -279,7 +284,7 @@ function home(){
   const b=$('#busca');b.addEventListener('input',e=>{busca=e.target.value;const pos=e.target.selectionStart;home();const nb=$('#busca');nb.focus();nb.setSelectionRange(pos,pos)});
 }
 const BYTEMA={};
-function cnt(t){const c={mc:0,sa:0,es:0,prof:0};t.preguntas.forEach(q=>{c[q.t]++;if(q.prof)c.prof++});return c}
+function cnt(t){const c={mc:0,sa:0,es:0,prof:0,sem:0};t.preguntas.forEach(q=>{c[q.t]++;if(q.prof)c.prof++;if(q.sem)c.sem++});return c}
 function fallosTema(t){return t.preguntas.filter(q=>S.fallos[q.id])}
 
 function setup(n){
@@ -287,7 +292,7 @@ function setup(n){
   quiz=null;stats();
   const st=S.temas[n];const c=cnt(t);const f=fallosTema(t).length;
   let h=`<div class="sheet"><button class="btn link back" data-act="home">← Todos los temas</button>
-  <div class="setup-head"><span class="bignum">${t.n}</span><div><h2>${esc(t.titulo)}</h2><p class="small mute">Fuente: ${esc(t.archivo)}</p>${c.prof?`<p class="small" style="margin-top:6px">Incluye ${c.prof} ${c.prof===1?'pregunta enviada':'preguntas enviadas'} por los profesores, marcadas con 🎓.</p>`:''}</div></div>
+  <div class="setup-head"><span class="bignum">${t.n}</span><div><h2>${esc(t.titulo)}</h2><p class="small mute">Fuente: ${esc(t.archivo)}</p>${c.prof?`<p class="small" style="margin-top:6px">Incluye ${c.prof} ${c.prof===1?'pregunta enviada':'preguntas enviadas'} por los profesores, marcadas con 🎓${c.sem?` (${c.sem} del seminario de parto, marcadas además con 🩺)`:''}.</p>`:''}</div></div>
   <div class="panel"><h3>Tipos de pregunta</h3><div class="opts">
    <label class="tog"><input type="checkbox" id="o-mc" checked> Test (${c.mc})</label>
    <label class="tog"><input type="checkbox" id="o-sa" checked> Respuesta corta (${c.sa})</label>
@@ -344,7 +349,7 @@ function renderQ(){
   else{const done=Object.keys(quiz.ans).length;const pts=Object.values(quiz.ans).reduce((s,x)=>s+(x.p||0),0);info=`Puntos: ${(Math.round(pts*10)/10).toString().replace('.',',')} / ${done}`}
   const timer=quiz.deadline?`<span class="timer" id="timer" aria-label="Tiempo restante">${fmt(quiz.deadline-Date.now())}</span>`:'';
   let h=`<div class="qtop"><div class="in"><span><b>${temaLbl}</b> · Pregunta ${quiz.i+1} de ${N}</span><span class="small mute">${info}</span>${timer}<button class="btn" data-act="exit">Salir y guardar</button></div><div class="prog"><i style="width:${(ex?answeredCount():quiz.i)/N*100}%"></i></div></div>
-  <div class="sheet"><span class="tag">${q.vf?'Verdadero o falso':TYPE[q.t]}${typeof quiz.tema!=='number'?' · Tema '+temaOf(q):''}</span>${profTag(q)}
+  <div class="sheet"><span class="tag">${q.vf?'Verdadero o falso':TYPE[q.t]}${typeof quiz.tema!=='number'?' · Tema '+temaOf(q):''}</span>${profTag(q)}${semTag(q)}
   <div class="qtext${q.q.includes('\n')?' caso':''}" id="qtext" data-id="${q.id}">${qHTML(q)}</div>`;
   if(q.t==='mc'){
     const ord=quiz.orders[q.id]||ordOf(q,false);
@@ -384,7 +389,7 @@ function renderQ(){
 }
 function goQ(i){if(i<0||i>=quiz.ids.length)return;quiz.i=i;saveResume();renderQ()}
 function fbHTML(q,a){
-  const src=q.prof?`<p class="src">${PROF}.</p>`:`<p class="src">Fuente en tus apuntes: ${esc(q.r)}</p>`;
+  const src=q.prof?profSrc(q):`<p class="src">Fuente en tus apuntes: ${esc(q.r)}</p>`;
   if(q.t==='mc'){
     const ok=a.p===1;
     return `<div class="fb ${ok?'ok':'bad'}" role="status"><p class="v">${ok?'Correcto.':'Incorrecto.'}</p>${ok?'':`<p><b>Respuesta correcta:</b> ${esc(q.o[q.a])}</p>`}${q.e?`<p>${esc(q.e)}</p>`:''}${src}</div>`;
@@ -444,7 +449,7 @@ function results(){
   if(fallidas.length){
     h+=`<div class="review"><h3 style="margin-bottom:10px">Preguntas para repasar</h3>${fallidas.map(q=>{const a=quiz.ans[q.id]||{};
       const tu=q.t==='mc'?(a.c!=null?q.o[a.c]:'—'):(a.txt||'—');const ok=q.t==='mc'?q.o[q.a]:q.t==='sa'?q.a:q.m;
-      return `<details><summary>${profMk(q)}<span class="pl">${esc(q.q)}</span></summary><p class="ans"><b>Tu respuesta:</b> ${esc(tu)}</p><p class="ans"><b>${q.t==='es'?'Respuesta modelo':'Respuesta correcta'}:</b> ${esc(ok)}</p>${q.e?`<p class="ans">${esc(q.e)}</p>`:''}<p class="ans mute">Fuente: ${esc(q.r)}</p></details>`}).join('')}</div>`;
+      return `<details><summary>${profMk(q)}<span class="pl">${esc(q.q)}</span></summary><p class="ans"><b>Tu respuesta:</b> ${esc(tu)}</p><p class="ans"><b>${q.t==='es'?'Respuesta modelo':'Respuesta correcta'}:</b> ${esc(ok)}</p>${q.e?`<p class="ans">${esc(q.e)}</p>`:''}${q.prof?profSrc(q):`<p class="ans mute">Fuente: ${esc(q.r)}</p>`}</details>`}).join('')}</div>`;
   }else h+=`<p style="margin-top:24px">Has acertado todas las preguntas de este test.</p>`;
   h+=`</div>`;
   quiz.last={tema:quiz.tema,fallos:fallidas.map(q=>q.id),shopt:quiz.shopt};
@@ -556,9 +561,9 @@ function renderSim(open){
   qs.forEach((q,k)=>{
     const a=A(q.id);const m=mark(q,a);
     const isOpen=openSet?openSet.has(q.id):(q.t==='es'&&!a.skip);
-    h+=`<details data-q="${q.id}" ${isOpen?'open':''}><summary>${k+1}. <span class="mk ${m.cls}">${m.txt}</span> · <span class="small mute">${TYPE[q.t]} · Tema ${temaOf(q)}${q.prof?' · '+PROF:''}</span><br><span class="pl">${esc(q.q)}</span></summary>`;
+    h+=`<details data-q="${q.id}" ${isOpen?'open':''}><summary>${k+1}. <span class="mk ${m.cls}">${m.txt}</span> · <span class="small mute">${TYPE[q.t]} · Tema ${temaOf(q)}${q.prof?' · '+PROF:''}${q.sem?' · '+SEMI:''}</span><br><span class="pl">${esc(q.q)}</span></summary>`;
     if(q.t==='mc'){
-      h+=`<p class="ans"><b>Tu respuesta:</b> ${a.c!=null?esc(q.o[a.c]):'—'}</p><p class="ans"><b>Respuesta correcta:</b> ${esc(q.o[q.a])}</p>${q.e?`<p class="ans">${esc(q.e)}</p>`:''}`;
+      h+=`<p class="ans"><b>Tu respuesta:</b> ${a.c!=null?esc(q.o[a.c]):'—'}</p><p class="ans"><b>Respuesta correcta:</b> ${esc(q.o[q.a])}</p>${q.e?`<p class="ans">${esc(q.e)}</p>`:''}${q.deduc?`<p class="ans src deduc">⚠️ ${esc(q.deduc)}</p>`:''}`;
     }else if(q.t==='sa'){
       h+=`<p class="ans"><b>Tu respuesta:</b> ${esc(a.txt||'—')}</p><p class="ans"><b>Respuesta esperada:</b> ${esc(q.a)}</p><p class="ans">${esc(q.e)}</p>${a.skip?'':`<div class="opts" style="margin-top:8px"><button class="btn" data-act="sovr" data-id="${q.id}" data-v="1" ${a.p===1?'disabled':''}>Contarla como correcta</button><button class="btn" data-act="sovr" data-id="${q.id}" data-v="0" ${a.p===1?'':'disabled'}>Contarla como incorrecta</button></div>`}`;
     }else{

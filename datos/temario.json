@@ -57,7 +57,8 @@
       "test": 14,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 2,
@@ -69,7 +70,8 @@
       "test": 15,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 3,
@@ -77,11 +79,12 @@
       "bloque": "Embarazo normal",
       "archivo_fuente": "TEMA 3: Ecografía obstétrica y ginecológica.pdf",
       "drive_id": "1xERPdAlY0hycoSDGigMqaJSNF0XH1AFT",
-      "preguntas": 24,
-      "test": 16,
+      "preguntas": 25,
+      "test": 17,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 2
+      "profesores": 3,
+      "seminario_parto": 0
     },
     {
       "n": 4,
@@ -93,7 +96,8 @@
       "test": 15,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 5,
@@ -105,7 +109,8 @@
       "test": 22,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 6,
@@ -117,7 +122,8 @@
       "test": 14,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 7,
@@ -129,7 +135,8 @@
       "test": 15,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 8,
@@ -137,11 +144,12 @@
       "bloque": "Parto y puerperio",
       "archivo_fuente": "TEMA 8: Mecanismos del parto.pdf",
       "drive_id": "1lYjv9iQ3oARueqn03X-9MJlbf_q-a0VM",
-      "preguntas": 46,
-      "test": 38,
+      "preguntas": 52,
+      "test": 44,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 23
+      "profesores": 29,
+      "seminario_parto": 29
     },
     {
       "n": 9,
@@ -153,7 +161,8 @@
       "test": 15,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 10,
@@ -165,7 +174,8 @@
       "test": 16,
       "respuesta_corta": 4,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 11,
@@ -177,7 +187,8 @@
       "test": 15,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 12,
@@ -189,7 +200,8 @@
       "test": 15,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 13,
@@ -201,7 +213,8 @@
       "test": 17,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 14,
@@ -213,7 +226,8 @@
       "test": 16,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 1
+      "profesores": 1,
+      "seminario_parto": 1
     },
     {
       "n": 15,
@@ -225,7 +239,8 @@
       "test": 15,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 16,
@@ -237,7 +252,8 @@
       "test": 18,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 2
+      "profesores": 2,
+      "seminario_parto": 2
     },
     {
       "n": 17,
@@ -249,7 +265,8 @@
       "test": 15,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 18,
@@ -261,7 +278,8 @@
       "test": 17,
       "respuesta_corta": 4,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 19,
@@ -273,7 +291,8 @@
       "test": 16,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 20,
@@ -285,7 +304,8 @@
       "test": 18,
       "respuesta_corta": 4,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 21,
@@ -293,11 +313,12 @@
       "bloque": "Patología propia de la gestación",
       "archivo_fuente": "TEMA 21: Gestaciones abortivas y embarazo ectópico.pdf",
       "drive_id": "1sIdvHZE9FxCVTm-TgAX6FU1nQ8Qw9V8N",
-      "preguntas": 40,
-      "test": 32,
+      "preguntas": 48,
+      "test": 40,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 16
+      "profesores": 24,
+      "seminario_parto": 0
     },
     {
       "n": 22,
@@ -309,7 +330,8 @@
       "test": 17,
       "respuesta_corta": 5,
       "desarrollo": 3,
-      "profesores": 2
+      "profesores": 2,
+      "seminario_parto": 0
     },
     {
       "n": 23,
@@ -321,7 +343,8 @@
       "test": 17,
       "respuesta_corta": 4,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 24,
@@ -333,7 +356,8 @@
       "test": 17,
       "respuesta_corta": 4,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     },
     {
       "n": 25,
@@ -345,7 +369,8 @@
       "test": 17,
       "respuesta_corta": 4,
       "desarrollo": 3,
-      "profesores": 0
+      "profesores": 0,
+      "seminario_parto": 0
     }
   ]
 }
